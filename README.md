@@ -9,8 +9,8 @@ A Next.js + Supabase (PostgreSQL) web application for organising Egyptian proper
 ```mermaid
 flowchart LR
     U[Browser] --> N[Next.js App Router<br/>dashboard · developers · areas · compounds<br/>pricing · news · leads · import/export]
-    N --> API1[/api/match<br/>weighted matching engine/]
-    N --> API2[/api/advisor<br/>rule-based Q&A over the data/]
+    N --> API1["/api/match<br/>weighted matching engine"]
+    N --> API2["/api/advisor<br/>rule-based Q&A over the data"]
     N --> Q[lib/data/queries.ts]
     Q -->|env vars set| SB[(Supabase PostgreSQL<br/>23 tables · views · RLS roles)]
     Q -->|no env vars| DEMO[(Embedded demo data)]
