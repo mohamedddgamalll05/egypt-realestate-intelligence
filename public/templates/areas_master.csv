@@ -1,0 +1,2 @@
+region_id,area_name,sub_area,average_price_per_sqm,price_growth,rental_demand_score,investment_score,risk_score,source_url,last_verified_date
+11111111-1111-1111-1111-111111111101,New Area,Fifth Settlement,40000,0.10,80,85,30,https://example.com,2026-04-01
