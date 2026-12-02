@@ -34,13 +34,29 @@ flowchart LR
 npm ci
 npm run dev            # http://localhost:3000 -> /dashboard (demo mode without env vars)
 npm run build          # production build
+npm test               # unit tests (Node 22+, no extra dependencies)
 ```
 
 To connect Supabase, copy `.env.example` to `.env.local` and fill in your project URL and keys. **Never commit `.env.local`.** Then run `supabase/migrations/*.sql` in order, and optionally `supabase/seed.sql`.
 
+## Security model
+
+- Row-level security on every table.
+  - Market data is readable by any signed-in user.
+  - Writes are limited to admin/manager.
+  - Client profiles and leads are limited to admin/manager/agent.
+  - The audit log is limited to admin/manager.
+- New sign-ups are always created as `viewer`. The role is never taken from user-supplied metadata.
+- Migration `…000003_security_hardening.sql`:
+  - Makes the analytical views respect row-level security (`security_invoker`).
+  - Pins `search_path` on the `SECURITY DEFINER` helpers.
+  - Revokes unauthenticated table access.
+- No keys are committed. `.env.example` holds placeholders only, and the service-role key must stay server-side.
+
 ## Limitations
 
-- No automated tests yet. Next steps are unit tests for the matching engine and the import validator.
+- The migrations have been reviewed but not executed against a live Postgres instance in this repo's history.
+- Tests cover the matching engine and the import validator only: 8 `node:test` cases, run with `npm test`. The UI and the database queries are untested.
 - The matching weights are hand-set, not learned from outcomes.
 - The data model scales on paper (indexes, `pg_trgm` search), but it has not been load-tested.
 
