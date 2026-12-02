@@ -1,14 +1,13 @@
 name: ci
 on: [push, pull_request]
 jobs:
-  test-and-build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      # The unit tests use only Node built-ins (node:test, type stripping), so no npm install is needed.
+      # `npm run build` is not run in CI yet: it has not been verified without Supabase env vars.
       - run: npm test
-      - run: npm run build   # demo mode: no Supabase env vars needed
